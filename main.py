@@ -1,5 +1,11 @@
-import os
+from pathlib import Path
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write("Sorry, I accepted the invite like terms and conditions without reading a single word.")
+EXCUSE = "Sorry, I accepted the invite like terms and conditions without reading a single word."
+
+def main():
+    out = Path("/output")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(EXCUSE, encoding="utf-8")
+
+if __name__ == "__main__":
+    main()
